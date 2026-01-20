@@ -1,0 +1,87 @@
+<div class="container py-5">
+    <h2 class="text-center p-4"><strong>Envoyez-nous un message</strong></h2>
+    <form class="p-4" id="monFormulaire" [formGroup]="formulaire" (ngSubmit)="soumettre()">
+        <div class="mb-3">
+            <label for="exampleInputNom1" class="form-label">Nom</label>
+            <input formControlName="nom" id="nom" type="text" class="form-control" 
+            [class.is-invalid]="formulaire.get('nom')?.invalid && formulaire.get('nom')?.touched" placeholder="Votre nom" required/>
+
+            @if(formulaire.get('nom')?.hasError('required') && formulaire.get('nom')?.touched) {
+                <div class="text-danger small mt-1">Le nom est requis.</div>
+            }
+            @if(formulaire.get('nom')?.hasError('minlength') && formulaire.get('nom')?.touched) {
+                <div class="text-danger small mt-1">Le nom doit contenir au moins 3 caractères.</div>
+            }
+        </div>
+
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">Email</label>
+            <input formControlName="email" type="email" class="form-control" 
+            [class.is-invalid]="formulaire.get('email')?.invalid && formulaire.get('email')?.touched" placeholder="Votre email" required/>
+
+            @if(formulaire.get('email')?.hasError('required') && formulaire.get('email')?.touched) {
+                <div class="text-danger small mt-1">L'email est requis.</div>
+            }
+            @if(formulaire.get('email')?.hasError('email') && formulaire.get('email')?.touched) {
+                <div class="text-danger small mt-1">L'email n'est pas valide.</div>
+            }
+        </div>
+
+        <div class="mb-3">
+            <label for="exampleInputSujet1" class="form-label">Sujet</label>
+            <input formControlName="sujet" type="text" class="form-control" 
+            [class.is-invalid]="formulaire.get('sujet')?.invalid && formulaire.get('sujet')?.touched" placeholder="Sujet de votre message" required/>
+
+            @if(formulaire.get('sujet')?.hasError('required') && formulaire.get('sujet')?.touched) {
+                <div class="text-danger small mt-1">Le sujet est requis.</div>
+            }
+        </div>
+
+        <div class="mb-3">
+            <label for="exampleInputMoisNaissance1" class="form-label">Mois de naissance</label>
+            <select formControlName="mois_naissance" type="tel" class="form-control"
+            [class.is-invalid]="formulaire.get('mois_naissance')?.invalid && formulaire.get('mois_naissance')?.touched" required
+            (change)="maFonction($event)">
+
+                <option value="">Choisissez votre mois de naissance</option>
+                <option value="Janvier">Janvier</option>
+                <option value="Février">Février</option>
+                <option value="Mars">Mars</option>
+                <option value="Avril">Avril</option>
+                <option value="Mai">Mai</option>
+                <option value="Juin">Juin</option>
+                <option value="Juillet">Juillet</option>
+                <option value="Août">Août</option>
+                <option value="Septembre">Septembre</option>
+                <option value="Octobre">Octobre</option>
+                <option value="Novembre">Novembre</option>
+                <option value="Décembre">Décembre</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="exampleInputMessage1" class="form-label">Message</label>
+            <input formControlName="message" type="text" class="form-control"
+            [class.is-invalid]="formulaire.get('message')?.invalid && formulaire.get('message')?.touched" placeholder="Votre message">
+
+            @if(formulaire.get('message')?.hasError('required') && formulaire.get('message')?.touched) {
+                <div class="text-danger small mt-1">Le message est requis.</div>
+            }
+            @if(formulaire.get('message')?.hasError('minlength') && formulaire.get('message')?.touched) {
+                <div class="text-danger small mt-1">Le message doit contenir au moins 10 caractères.</div>
+            }
+        </div>
+        
+        <button type="submit" class="btn btn-primary" [disabled]="formulaire.invalid" style="width: 100%;">Envoyer le message</button>
+    </form>
+        <div class="alert alert-success d-none" role="alert" id="confirmation">
+            Nous avons bien reçu votre message. Il sera traité dans les plus brefs délais.
+        </div>
+        
+        <div class="alert alert-danger d-none" role="alert" id="erreur">
+            Votre message s'est perdu en route, oups
+        </div>
+</div>
+    
+  
+   
